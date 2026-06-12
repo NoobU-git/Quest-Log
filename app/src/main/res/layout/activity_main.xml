@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:fitsSystemWindows="true">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="      Quest Log\n Naufal Muttaqin"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_gravity="center"
+        android:layout_marginBottom="20dp" />
+
+    <EditText
+        android:id="@+id/etQuestTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Nama Quest (Contoh: Laporan Lab)"
+        android:inputType="text" />
+
+    <EditText
+        android:id="@+id/etDeadline"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Deadline Quest (Contoh: 20/05/2026 atau 'Besok')"
+        android:inputType="text"
+        android:layout_marginTop="5dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Pilih Klasifikasi Quest:"
+        android:textStyle="bold"
+        android:layout_marginTop="15dp"
+        android:layout_marginBottom="8dp" />
+
+    <RadioGroup
+        android:id="@+id/rgPriority"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:checkedButton="@+id/rbQ1">
+
+        <RadioButton
+        android:id="@+id/rbQ1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Penting &amp; Mendesak (Do First)" />
+
+        <RadioButton
+            android:id="@+id/rbQ2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Penting &amp; Tidak Mendesak (Schedule)" />
+
+        <RadioButton
+            android:id="@+id/rbQ3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Tidak Penting &amp; Mendesak (Delegate)" />
+
+        <RadioButton
+            android:id="@+id/rbQ4"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Tidak Penting &amp; Tidak Mendesak (Eliminate)" />
+
+    </RadioGroup>
+
+    <Button
+        android:id="@+id/btnAddQuest"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Tambah ke Quest Log"
+        android:layout_marginTop="15dp" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#CCCCCC"
+        android:layout_marginTop="20dp"
+        android:layout_marginBottom="10dp" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvQuests"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <TextView
+            android:id="@+id/tvEmptyState"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Belum ada quest yang ditambahkan"
+            android:textColor="#888888"
+            android:textSize="16sp"
+            android:layout_gravity="center"
+            android:visibility="visible" />
+    </FrameLayout>
+
+</LinearLayout>
